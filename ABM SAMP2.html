@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABM Strand Project</title>
+    <style>
+        /* --- GENERAL STYLES --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffebee; /* Light Red Background */
+            color: #333;
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            background-color: #b71c1c; /* Dark Red */
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* The Logo Square */
+        .logo-square {
+            width: 60px;
+            height: 60px;
+            background-color: #ffebee; /* Light red inside logo for contrast */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #b71c1c;
+            border: 2px solid white;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* --- NAVIGATION (HOVER POP UP) --- */
+        .nav-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-button {
+            background-color: white;
+            color: #b71c1c;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .nav-menu {
+            display: none; /* Hidden by default */
+            position: absolute;
+            right: 0;
+            background-color: #f9f9f9;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .nav-menu a {
+            color: #b71c1c;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-weight: 600;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nav-menu a:hover {
+            background-color: #ffebee;
+        }
+
+        /* Show menu on hover */
+        .nav-container:hover .nav-menu {
+            display: block;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        /* The Big Red Square Box */
+        .red-box {
+            background-color: #b71c1c;
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(183, 28, 28, 0.3);
+            text-align: left;
+        }
+
+        .red-box h2 {
+            margin-top: 0;
+            border-bottom: 2px solid #ffebee;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .red-box ul li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        /* Sections logic (Hide all by default, show active) */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        /* Show the Home/Intro by default */
+        #home {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #b71c1c;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="brand">
+            <div class="logo-square">
+                ABM<br>
+            </div>
+            <div>
+                <h1>ABM</h1>
+                <span class="subtitle">(Accountancy Business Management)</span>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="nav-container">
+            <button class="nav-button">Menu ⇩</button>
+            <div class="nav-menu">
+                <a href="#" onclick="showTab('home')">Home</a>
+                <a href="#" onclick="showTab('about')">About</a>
+                <a href="#" onclick="showTab('careers')">Careers</a>
+                <a href="#" onclick="showTab('guide')">Guide</a>
+                <a href="#" onclick="showTab('aboutus')">About Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="container">
+
+        <!-- 1. HOME / INTRO & FEATURES -->
+        <div id="home" class="tab-content">
+            
+            <!-- Introduction Box -->
+            <div class="red-box">
+                <h2>What is ABM?</h2>
+                <p>
+                    The Accountancy, Business, and Management (ABM) strand is a Senior High School track designed to prepare students for college degrees in business, finance, and marketing. It focuses on fundamental concepts like accounting, management, economics, and entrepreneurship. Key skills developed include financial analysis, strategic thinking, and corporate operations.
+                </p>
+            </div>
+
+            <!-- Features Box -->
+            <div class="red-box">
+                <h2>Key Features of ABM</h2>
+                <ul>
+                    <li><strong>Financial Accounting:</strong> Learning how to record, report, and analyze financial transactions.</li>
+                    <li><strong>Business Mathematics:</strong> Applying math concepts to solve business problems and manage finances.</li>
+                    <li><strong>Marketing:</strong> Understanding consumer behavior, marketing strategies, and product management.</li>
+                    <li><strong>Entrepreneurship:</strong> Developing the mindset to create and manage one's own business.</li>
+                    <li><strong>Corporate Operations:</strong> Learning how businesses function internally (HR, Logistics, Management).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 2. ABOUT TAB -->
+        <div id="about" class="tab-content">
+            <div class="red-box">
+                <h2>Life as an ABM Student</h2>
+                <p>As an ABM student, the classroom is more than just desks—it is a simulation of the corporate world.</p>
+                <ul>
+                    <li><strong>Journaling Skills:</strong> We spend a lot of time learning how to make journal entries and balance sheets. It requires precision and attention to detail.</li>
+                    <li><strong>Business Simulations:</strong> We often participate in group activities where we "run" a virtual company, making decisions on marketing and budget.</li>
+                    <li><strong>Real-World Application:</strong> We learn about taxes, stocks, and the stock market, giving us a head start in the professional world.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 3. CAREERS TAB -->
+        <div id="careers" class="tab-content">
+            <div class="red-box">
+                <h2>Career Paths & Courses</h2>
+                <p>ABM opens the door to a wide range of high-demand professions.</p>
+                <h3>Possible Careers:</h3>
+                <ul>
+                    <li>Certified Public Accountant (CPA)</li>
+                    <li>Financial Analyst</li>
+                    <li>Human Resources Manager</li>
+                    <li>Marketing Manager</li>
+                    <li>Entrepreneur / Business Owner</li>
+                    <li>Banker</li>
+                </ul>
+                <h3>College Courses to Take:</h3>
+                <ul>
+                    <li>Bachelor of Science in Accountancy (BSA)</li>
+                    <li>Bachelor of Science in Business Administration (BSBA)</li>
+                    <li>Bachelor of Science in Marketing (BSM)</li>
+                    <li>Bachelor of Science in Hospitality Management (BSHM)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 4. GUIDE TAB -->
+        <div id="guide" class="tab-content">
+            <div class="red-box">
+                <h2>ABM Guide & Fun Facts</h2>
+                <h3>What you will learn:</h3>
+                <ul>
+                    <li><strong>Fundamentals of Accounting:</strong> The language of business.</li>
+                    <li><strong>Business Ethics:</strong> Doing business with integrity.</li>
+                    <li><strong>Microeconomics & Macroeconomics:</strong> How individual markets and the whole economy work.</li>
+                </ul>
+                <h3>Fun Facts:</h3>
+                <ul>
+                    <li>ABM is one of the most versatile strands; you can work in any industry (health, tech, entertainment) because every business needs an accountant or manager!</li>
+                    <li>Many successful CEOs and Presidents in the Philippines came from the ABM track.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 5. ABOUT US TAB -->
+        <div id="aboutus" class="tab-content">
+            <div class="red-box">
+                <h2>About Us</h2>
+                <p>This webpage was created as a project for the Accountancy, Business, and Management strand.</p>
+                <p><em>(You can write your school name and section here later!)</em></p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy;
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all tabs
+            var tabs = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].style.display = 'none';
+            }
+            
+            // Show the selected tab
+            document.getElementById(tabId).style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>	
